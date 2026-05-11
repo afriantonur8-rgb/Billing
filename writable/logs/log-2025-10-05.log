@@ -1,0 +1,549 @@
+DEBUG - 2025-10-05 00:44:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-05 00:48:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-05 00:55:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-05 01:04:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-10-05 02:24:55 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "invoice.php"
+[Method: GET, Route: invoice]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(214): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('invoice.php')
+ 2 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice', [], true)
+ 3 APPPATH\Controllers\Home.php(29): view('invoice')
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->invoice()
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2025-10-05 03:50:13 --> mysqli_sql_exception: Invalid default value for 'waktu_dibuat' in C:\xampp\htdocs\Billing\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\xampp\htdocs\Billing\system\Database\MySQLi\Connection.php(327): mysqli->query('CREATE TABLE `c...', 0)
+#1 C:\xampp\htdocs\Billing\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('CREATE TABLE `c...')
+#2 C:\xampp\htdocs\Billing\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('CREATE TABLE `c...')
+#3 C:\xampp\htdocs\Billing\system\Database\Forge.php(570): CodeIgniter\Database\BaseConnection->query('CREATE TABLE `c...')
+#4 C:\xampp\htdocs\Billing\app\Database\Migrations\2025-10-05-034745_CreateBiodataTable.php(65): CodeIgniter\Database\Forge->createTable('customer')
+#5 C:\xampp\htdocs\Billing\system\Database\MigrationRunner.php(876): App\Database\Migrations\UserTable->up()
+#6 C:\xampp\htdocs\Billing\system\Database\MigrationRunner.php(182): CodeIgniter\Database\MigrationRunner->migrate('up', Object(stdClass))
+#7 C:\xampp\htdocs\Billing\system\Commands\Database\Migrate.php(85): CodeIgniter\Database\MigrationRunner->latest(NULL)
+#8 C:\xampp\htdocs\Billing\system\CLI\Commands.php(74): CodeIgniter\Commands\Database\Migrate->run(Array)
+#9 C:\xampp\htdocs\Billing\system\CLI\Console.php(47): CodeIgniter\CLI\Commands->run('migrate', Array)
+#10 C:\xampp\htdocs\Billing\system\Boot.php(388): CodeIgniter\CLI\Console->run()
+#11 C:\xampp\htdocs\Billing\system\Boot.php(133): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+#12 C:\xampp\htdocs\Billing\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#13 {main}
+ERROR - 2025-10-05 03:54:13 --> mysqli_sql_exception: Invalid default value for 'waktu_dibuat' in C:\xampp\htdocs\Billing\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\xampp\htdocs\Billing\system\Database\MySQLi\Connection.php(327): mysqli->query('CREATE TABLE `c...', 0)
+#1 C:\xampp\htdocs\Billing\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('CREATE TABLE `c...')
+#2 C:\xampp\htdocs\Billing\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('CREATE TABLE `c...')
+#3 C:\xampp\htdocs\Billing\system\Database\Forge.php(570): CodeIgniter\Database\BaseConnection->query('CREATE TABLE `c...')
+#4 C:\xampp\htdocs\Billing\app\Database\Migrations\2025-10-05-034745_CreateBiodataTable.php(65): CodeIgniter\Database\Forge->createTable('customer')
+#5 C:\xampp\htdocs\Billing\system\Database\MigrationRunner.php(876): App\Database\Migrations\UserTable->up()
+#6 C:\xampp\htdocs\Billing\system\Database\MigrationRunner.php(182): CodeIgniter\Database\MigrationRunner->migrate('up', Object(stdClass))
+#7 C:\xampp\htdocs\Billing\system\Commands\Database\Migrate.php(85): CodeIgniter\Database\MigrationRunner->latest(NULL)
+#8 C:\xampp\htdocs\Billing\system\CLI\Commands.php(74): CodeIgniter\Commands\Database\Migrate->run(Array)
+#9 C:\xampp\htdocs\Billing\system\CLI\Console.php(47): CodeIgniter\CLI\Commands->run('migrate', Array)
+#10 C:\xampp\htdocs\Billing\system\Boot.php(388): CodeIgniter\CLI\Console->run()
+#11 C:\xampp\htdocs\Billing\system\Boot.php(133): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+#12 C:\xampp\htdocs\Billing\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#13 {main}
+ERROR - 2025-10-05 05:17:50 --> mysqli_sql_exception: Invalid default value for 'waktu_dibuat' in C:\xampp\htdocs\Billing\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\xampp\htdocs\Billing\system\Database\MySQLi\Connection.php(327): mysqli->query('CREATE TABLE `c...', 0)
+#1 C:\xampp\htdocs\Billing\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('CREATE TABLE `c...')
+#2 C:\xampp\htdocs\Billing\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('CREATE TABLE `c...')
+#3 C:\xampp\htdocs\Billing\system\Database\Forge.php(570): CodeIgniter\Database\BaseConnection->query('CREATE TABLE `c...')
+#4 C:\xampp\htdocs\Billing\app\Database\Migrations\2025-10-05-034745_CreateBiodataTable.php(65): CodeIgniter\Database\Forge->createTable('customer')
+#5 C:\xampp\htdocs\Billing\system\Database\MigrationRunner.php(876): App\Database\Migrations\UserTable->up()
+#6 C:\xampp\htdocs\Billing\system\Database\MigrationRunner.php(182): CodeIgniter\Database\MigrationRunner->migrate('up', Object(stdClass))
+#7 C:\xampp\htdocs\Billing\system\Commands\Database\Migrate.php(85): CodeIgniter\Database\MigrationRunner->latest(NULL)
+#8 C:\xampp\htdocs\Billing\system\CLI\Commands.php(74): CodeIgniter\Commands\Database\Migrate->run(Array)
+#9 C:\xampp\htdocs\Billing\system\CLI\Console.php(47): CodeIgniter\CLI\Commands->run('migrate', Array)
+#10 C:\xampp\htdocs\Billing\system\Boot.php(388): CodeIgniter\CLI\Console->run()
+#11 C:\xampp\htdocs\Billing\system\Boot.php(133): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+#12 C:\xampp\htdocs\Billing\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#13 {main}
+DEBUG - 2025-10-05 05:23:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-05 05:24:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-05 05:26:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-05 05:26:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-05 05:28:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-05 08:17:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-10-05 10:49:23 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-05 10:53:45 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-05 10:53:49 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-05 10:53:50 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-05 10:54:04 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-05 10:54:18 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-05 10:55:29 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-05 10:55:30 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-05 10:55:31 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-05 10:55:31 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-05 10:55:32 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-05 10:55:32 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-05 10:55:33 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-05 10:55:33 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-05 10:55:34 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-05 10:57:01 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-05 10:57:03 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-05 10:57:04 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-05 10:57:25 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-05 10:57:27 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-05 10:57:27 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-05 10:57:28 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-05 10:57:28 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-05 10:57:29 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-05 10:57:29 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-05 10:57:30 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-05 10:57:30 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-05 10:57:31 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-05 10:57:31 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-05 10:57:32 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-05 10:57:32 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-05 11:45:25 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-05 11:45:31 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: invoice/dasar]
+in APPPATH\Views\invoice\dasar.php on line 2.
+ 1 APPPATH\Views\invoice\dasar.php(2): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php', 2)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\invoice\\dasar.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('invoice/dasar', [], true)
+ 5 APPPATH\Controllers\Home.php(14): view('invoice/dasar')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dasar()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2025-10-05 15:28:12 --> mysqli_sql_exception: Invalid default value for 'waktu_dibuat' in C:\xampp\htdocs\Billing\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\xampp\htdocs\Billing\system\Database\MySQLi\Connection.php(327): mysqli->query('CREATE TABLE `c...', 0)
+#1 C:\xampp\htdocs\Billing\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('CREATE TABLE `c...')
+#2 C:\xampp\htdocs\Billing\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('CREATE TABLE `c...')
+#3 C:\xampp\htdocs\Billing\system\Database\Forge.php(570): CodeIgniter\Database\BaseConnection->query('CREATE TABLE `c...')
+#4 C:\xampp\htdocs\Billing\app\Database\Migrations\2025-10-05-034745_CreateBiodataTable.php(65): CodeIgniter\Database\Forge->createTable('customer')
+#5 C:\xampp\htdocs\Billing\system\Database\MigrationRunner.php(876): App\Database\Migrations\UserTable->up()
+#6 C:\xampp\htdocs\Billing\system\Database\MigrationRunner.php(182): CodeIgniter\Database\MigrationRunner->migrate('up', Object(stdClass))
+#7 C:\xampp\htdocs\Billing\system\Commands\Database\Migrate.php(85): CodeIgniter\Database\MigrationRunner->latest(NULL)
+#8 C:\xampp\htdocs\Billing\system\CLI\Commands.php(74): CodeIgniter\Commands\Database\Migrate->run(Array)
+#9 C:\xampp\htdocs\Billing\system\CLI\Console.php(47): CodeIgniter\CLI\Commands->run('migrate', Array)
+#10 C:\xampp\htdocs\Billing\system\Boot.php(388): CodeIgniter\CLI\Console->run()
+#11 C:\xampp\htdocs\Billing\system\Boot.php(133): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+#12 C:\xampp\htdocs\Billing\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#13 {main}
+DEBUG - 2025-10-05 16:16:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.

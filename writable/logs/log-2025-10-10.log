@@ -1,0 +1,98 @@
+DEBUG - 2025-10-10 02:55:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-10-10 03:00:15 --> ErrorException: Trying to access array offset on value of type null
+[Method: GET, Route: invoice/pro/1]
+in APPPATH\Controllers\InvoiceController.php on line 95.
+ 1 APPPATH\Controllers\InvoiceController.php(95): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Trying to access array offset on value of type null', 'C:\\xampp\\htdocs\\Billing\\app\\Controllers\\InvoiceController.php', 95)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\InvoiceController->show('pro', '1')
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\InvoiceController))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-10 03:07:10 --> ErrorException: Undefined variable $karyawans
+[Method: GET, Route: create]
+in APPPATH\Views\create.php on line 274.
+ 1 APPPATH\Views\create.php(274): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $karyawans', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\create.php', 274)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\create.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('create', [], true)
+ 5 APPPATH\Controllers\Home.php(19): view('create')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->create()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-10 03:07:12 --> ErrorException: Undefined variable $karyawans
+[Method: GET, Route: create]
+in APPPATH\Views\create.php on line 274.
+ 1 APPPATH\Views\create.php(274): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $karyawans', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\create.php', 274)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\create.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('create', [], true)
+ 5 APPPATH\Controllers\Home.php(19): view('create')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->create()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-10 03:07:14 --> ErrorException: Undefined variable $karyawans
+[Method: GET, Route: create]
+in APPPATH\Views\create.php on line 274.
+ 1 APPPATH\Views\create.php(274): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $karyawans', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\create.php', 274)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\create.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('create', [], true)
+ 5 APPPATH\Controllers\Home.php(19): view('create')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->create()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-10 03:07:23 --> ErrorException: Undefined variable $karyawans
+[Method: GET, Route: create]
+in APPPATH\Views\create.php on line 274.
+ 1 APPPATH\Views\create.php(274): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $karyawans', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\create.php', 274)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\create.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('create', [], true)
+ 5 APPPATH\Controllers\Home.php(19): view('create')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->create()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2025-10-10 15:42:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-10-10 15:42:59 --> ErrorException: Trying to access array offset on value of type null
+[Method: GET, Route: invoice/pro/1]
+in APPPATH\Controllers\InvoiceController.php on line 96.
+ 1 APPPATH\Controllers\InvoiceController.php(96): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Trying to access array offset on value of type null', 'C:\\xampp\\htdocs\\Billing\\app\\Controllers\\InvoiceController.php', 96)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\InvoiceController->show('pro', '1')
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\InvoiceController))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-10 15:52:03 --> ErrorException: Trying to access array offset on value of type null
+[Method: GET, Route: invoice/pro/1]
+in APPPATH\Controllers\InvoiceController.php on line 97.
+ 1 APPPATH\Controllers\InvoiceController.php(97): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Trying to access array offset on value of type null', 'C:\\xampp\\htdocs\\Billing\\app\\Controllers\\InvoiceController.php', 97)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\InvoiceController->show('pro', '1')
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\InvoiceController))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-10 15:55:00 --> ErrorException: Trying to access array offset on value of type null
+[Method: GET, Route: invoice/pro/1]
+in APPPATH\Controllers\InvoiceController.php on line 96.
+ 1 APPPATH\Controllers\InvoiceController.php(96): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Trying to access array offset on value of type null', 'C:\\xampp\\htdocs\\Billing\\app\\Controllers\\InvoiceController.php', 96)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\InvoiceController->show('pro', '1')
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\InvoiceController))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))

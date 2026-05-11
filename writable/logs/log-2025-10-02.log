@@ -1,0 +1,359 @@
+CRITICAL - 2025-10-02 06:53:38 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "admin/invoice_list.php"
+[Method: GET, Route: admin/subscription]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(214): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('admin/invoice_list.php')
+ 2 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('admin/invoice_list', [], true)
+ 3 APPPATH\Controllers\Admin\Subscription.php(20): view('admin/invoice_list')
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Admin\Subscription->index()
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Subscription))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-02 06:55:54 --> ErrorException: Undefined variable $invoices
+[Method: GET, Route: admin/subscription]
+in APPPATH\Views\admin\invoice_list.php on line 18.
+ 1 APPPATH\Views\admin\invoice_list.php(18): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoices', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php', 18)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('admin/invoice_list', [], true)
+ 5 APPPATH\Controllers\Admin\Subscription.php(20): view('admin/invoice_list')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Admin\Subscription->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Subscription))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-02 06:57:05 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: admin/subscription]
+in APPPATH\Views\admin\invoice_list.php on line 18.
+ 1 APPPATH\Views\admin\invoice_list.php(18): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php', 18)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('admin/invoice_list', [], true)
+ 5 APPPATH\Controllers\Admin\Subscription.php(20): view('admin/invoice_list')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Admin\Subscription->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Subscription))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-02 06:57:16 --> ErrorException: Undefined variable $invoiceid
+[Method: GET, Route: admin/subscription]
+in APPPATH\Views\admin\invoice_list.php on line 18.
+ 1 APPPATH\Views\admin\invoice_list.php(18): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoiceid', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php', 18)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('admin/invoice_list', [], true)
+ 5 APPPATH\Controllers\Admin\Subscription.php(20): view('admin/invoice_list')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Admin\Subscription->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Subscription))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-02 06:57:28 --> ErrorException: Undefined variable $invoiceId
+[Method: GET, Route: admin/subscription]
+in APPPATH\Views\admin\invoice_list.php on line 18.
+ 1 APPPATH\Views\admin\invoice_list.php(18): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoiceId', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php', 18)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('admin/invoice_list', [], true)
+ 5 APPPATH\Controllers\Admin\Subscription.php(20): view('admin/invoice_list')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Admin\Subscription->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Subscription))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-02 06:59:46 --> ErrorException: Undefined variable $invoiceId
+[Method: GET, Route: admin/subscription]
+in APPPATH\Views\admin\invoice_list.php on line 18.
+ 1 APPPATH\Views\admin\invoice_list.php(18): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoiceId', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php', 18)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('admin/invoice_list', [], true)
+ 5 APPPATH\Controllers\Admin\Subscription.php(20): view('admin/invoice_list')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Admin\Subscription->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Subscription))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-02 06:59:49 --> ErrorException: Undefined variable $invoiceId
+[Method: GET, Route: admin/subscription]
+in APPPATH\Views\admin\invoice_list.php on line 18.
+ 1 APPPATH\Views\admin\invoice_list.php(18): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoiceId', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php', 18)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('admin/invoice_list', [], true)
+ 5 APPPATH\Controllers\Admin\Subscription.php(20): view('admin/invoice_list')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Admin\Subscription->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Subscription))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-02 06:59:51 --> ErrorException: Undefined variable $invoiceId
+[Method: GET, Route: admin/subscription]
+in APPPATH\Views\admin\invoice_list.php on line 18.
+ 1 APPPATH\Views\admin\invoice_list.php(18): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoiceId', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php', 18)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('admin/invoice_list', [], true)
+ 5 APPPATH\Controllers\Admin\Subscription.php(20): view('admin/invoice_list')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Admin\Subscription->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Subscription))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-02 06:59:52 --> ErrorException: Undefined variable $invoiceId
+[Method: GET, Route: admin/subscription]
+in APPPATH\Views\admin\invoice_list.php on line 18.
+ 1 APPPATH\Views\admin\invoice_list.php(18): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoiceId', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php', 18)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('admin/invoice_list', [], true)
+ 5 APPPATH\Controllers\Admin\Subscription.php(20): view('admin/invoice_list')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Admin\Subscription->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Subscription))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-02 07:01:57 --> ErrorException: Undefined variable $invoiceId
+[Method: GET, Route: admin/subscription]
+in APPPATH\Views\admin\invoice_list.php on line 18.
+ 1 APPPATH\Views\admin\invoice_list.php(18): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoiceId', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php', 18)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('admin/invoice_list', [], true)
+ 5 APPPATH\Controllers\Admin\Subscription.php(20): view('admin/invoice_list')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Admin\Subscription->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Subscription))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-02 07:01:59 --> ErrorException: Undefined variable $invoiceId
+[Method: GET, Route: admin/subscription]
+in APPPATH\Views\admin\invoice_list.php on line 18.
+ 1 APPPATH\Views\admin\invoice_list.php(18): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoiceId', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php', 18)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('admin/invoice_list', [], true)
+ 5 APPPATH\Controllers\Admin\Subscription.php(20): view('admin/invoice_list')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Admin\Subscription->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Subscription))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-02 07:04:46 --> ErrorException: Undefined variable $invoice
+[Method: GET, Route: admin/subscription]
+in APPPATH\Views\admin\invoice_list.php on line 18.
+ 1 APPPATH\Views\admin\invoice_list.php(18): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php', 18)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('admin/invoice_list', [], true)
+ 5 APPPATH\Controllers\Admin\Subscription.php(20): view('admin/invoice_list')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Admin\Subscription->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Subscription))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-02 07:06:30 --> ErrorException: Undefined variable $invoices
+[Method: GET, Route: admin/subscription]
+in APPPATH\Views\admin\invoice_list.php on line 18.
+ 1 APPPATH\Views\admin\invoice_list.php(18): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoices', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php', 18)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('admin/invoice_list', [], true)
+ 5 APPPATH\Controllers\Admin\Subscription.php(20): view('admin/invoice_list')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Admin\Subscription->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Subscription))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-02 07:09:19 --> ErrorException: Undefined variable $invoices
+[Method: GET, Route: admin/subscription]
+in APPPATH\Views\admin\invoice_list.php on line 18.
+ 1 APPPATH\Views\admin\invoice_list.php(18): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoices', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php', 18)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('admin/invoice_list', [], true)
+ 5 APPPATH\Controllers\Admin\Subscription.php(20): view('admin/invoice_list')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Admin\Subscription->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Subscription))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-02 07:09:21 --> ErrorException: Undefined variable $invoices
+[Method: GET, Route: admin/subscription]
+in APPPATH\Views\admin\invoice_list.php on line 18.
+ 1 APPPATH\Views\admin\invoice_list.php(18): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoices', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php', 18)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('admin/invoice_list', [], true)
+ 5 APPPATH\Controllers\Admin\Subscription.php(20): view('admin/invoice_list')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Admin\Subscription->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Subscription))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-02 07:09:21 --> ErrorException: Undefined variable $invoices
+[Method: GET, Route: admin/subscription]
+in APPPATH\Views\admin\invoice_list.php on line 18.
+ 1 APPPATH\Views\admin\invoice_list.php(18): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoices', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php', 18)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('admin/invoice_list', [], true)
+ 5 APPPATH\Controllers\Admin\Subscription.php(20): view('admin/invoice_list')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Admin\Subscription->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Subscription))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-02 07:09:22 --> ErrorException: Undefined variable $invoices
+[Method: GET, Route: admin/subscription]
+in APPPATH\Views\admin\invoice_list.php on line 18.
+ 1 APPPATH\Views\admin\invoice_list.php(18): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoices', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php', 18)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('admin/invoice_list', [], true)
+ 5 APPPATH\Controllers\Admin\Subscription.php(20): view('admin/invoice_list')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Admin\Subscription->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Subscription))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-02 07:09:22 --> ErrorException: Undefined variable $invoices
+[Method: GET, Route: admin/subscription]
+in APPPATH\Views\admin\invoice_list.php on line 18.
+ 1 APPPATH\Views\admin\invoice_list.php(18): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoices', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php', 18)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('admin/invoice_list', [], true)
+ 5 APPPATH\Controllers\Admin\Subscription.php(20): view('admin/invoice_list')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Admin\Subscription->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Subscription))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-02 07:09:23 --> ErrorException: Undefined variable $invoices
+[Method: GET, Route: admin/subscription]
+in APPPATH\Views\admin\invoice_list.php on line 18.
+ 1 APPPATH\Views\admin\invoice_list.php(18): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoices', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php', 18)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('admin/invoice_list', [], true)
+ 5 APPPATH\Controllers\Admin\Subscription.php(20): view('admin/invoice_list')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Admin\Subscription->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Subscription))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-02 07:09:23 --> ErrorException: Undefined variable $invoices
+[Method: GET, Route: admin/subscription]
+in APPPATH\Views\admin\invoice_list.php on line 18.
+ 1 APPPATH\Views\admin\invoice_list.php(18): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoices', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php', 18)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('admin/invoice_list', [], true)
+ 5 APPPATH\Controllers\Admin\Subscription.php(20): view('admin/invoice_list')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Admin\Subscription->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Subscription))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-02 07:09:24 --> ErrorException: Undefined variable $invoices
+[Method: GET, Route: admin/subscription]
+in APPPATH\Views\admin\invoice_list.php on line 18.
+ 1 APPPATH\Views\admin\invoice_list.php(18): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoices', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php', 18)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('admin/invoice_list', [], true)
+ 5 APPPATH\Controllers\Admin\Subscription.php(20): view('admin/invoice_list')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Admin\Subscription->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Subscription))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-02 07:19:15 --> TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given
+[Method: GET, Route: admin/subscription]
+in APPPATH\Views\admin\invoice_list.php on line 11.
+ 1 SYSTEMPATH\View\View.php(226): include()
+ 2 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 3 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('admin/invoice_list', [], true)
+ 4 APPPATH\Controllers\Admin\Subscription.php(20): view('admin/invoice_list')
+ 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Admin\Subscription->index()
+ 6 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Subscription))
+ 7 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-02 07:19:15 --> [Caused by] ErrorException: Undefined variable $invoices
+in APPPATH\Views\admin\invoice_list.php on line 11.
+ 1 APPPATH\Views\admin\invoice_list.php(11): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoices', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php', 11)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\admin\\invoice_list.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('admin/invoice_list', [], true)
+ 5 APPPATH\Controllers\Admin\Subscription.php(20): view('admin/invoice_list')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Admin\Subscription->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Subscription))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-02 07:22:16 --> Error: Call to undefined method CodeIgniter\Autoloader\Autoloader::extend()
+[Method: GET, Route: admin/subscription]
+in APPPATH\Controllers\Admin\Subscription.php on line 1.
+ 1 SYSTEMPATH\Autoloader\Autoloader.php(315): include_once()
+ 2 SYSTEMPATH\Autoloader\Autoloader.php(295): CodeIgniter\Autoloader\Autoloader->includeFile('C:\\xampp\\htdocs\\Billing\\app\\Controllers\\Admin\\Subscription.php')
+ 3 SYSTEMPATH\Autoloader\Autoloader.php(271): CodeIgniter\Autoloader\Autoloader->loadInNamespace('App\\Controllers\\Admin\\Subscription')
+ 4 [internal function]: CodeIgniter\Autoloader\Autoloader->loadClass('App\\Controllers\\Admin\\Subscription')
+ 5 SYSTEMPATH\CodeIgniter.php(885): class_exists('\\App\\Controllers\\Admin\\Subscription', true)
+ 6 SYSTEMPATH\CodeIgniter.php(494): CodeIgniter\CodeIgniter->startController()
+ 7 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-02 09:20:40 --> ErrorException: Undefined variable $title
+[Method: GET, Route: billing/public/create]
+in APPPATH\Views\create.php on line 6.
+ 1 APPPATH\Views\create.php(6): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $title', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\create.php', 6)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\create.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('create', [], true)
+ 5 APPPATH\Controllers\Home.php(19): view('create')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->create()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-10-02 09:21:37 --> ErrorException: Undefined variable $paket
+[Method: GET, Route: billing/public/create]
+in APPPATH\Views\create.php on line 12.
+ 1 APPPATH\Views\create.php(12): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $paket', 'C:\\xampp\\htdocs\\Billing\\app\\Views\\create.php', 12)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Billing\\app\\Views\\create.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('create', [], true)
+ 5 APPPATH\Controllers\Home.php(19): view('create')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->create()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
