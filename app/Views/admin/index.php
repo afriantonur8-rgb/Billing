@@ -43,6 +43,9 @@
                         <li><a class="dropdown-item" href="<?= base_url('churn') ?>">
                                 <i class="fa-solid fa-magnifying-glass-dollar"></i>Prediksi Churn
                             </a></li>
+                        <li><a class="dropdown-item" href="<?= base_url('customer_list') ?>">
+                                <i class="fa-solid fa-magnifying-glass-dollar"></i>Daftar Pelanggan
+                            </a></li>
                         <li>
                             <hr class="dropdown-divider">
                         </li>

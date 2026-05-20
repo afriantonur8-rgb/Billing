@@ -11,13 +11,15 @@ class KaryawanModel extends Model
     protected $useAutoIncrement = true; 
 
     protected $allowedFields = [
-        'id_karyawan',
         'nama_perusahaan',
         'nama_pic',
+        'email_perusahaan', 
+        'support_ticket',   
+        'avg_weekly_usage_hours', 
+        'last_login_days_ago'     
     ];
 
     protected $useTimestamps = true;
-    protected $dateFormat    = 'datetime';
     protected $createdField  = 'created_at';
     protected $updatedField  = 'updated_at';
 }

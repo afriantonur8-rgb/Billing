@@ -336,6 +336,7 @@
                                                     <li>Payroll</li>
                                                     <li>Jadwal & Shift kerja</li>
                                                     <li>Lembur & THR</li>
+                                                    <li>Support 24/7</li>
                                                 </ul>
                                             </div>
                                         </div>
