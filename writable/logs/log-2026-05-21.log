@@ -1,0 +1,285 @@
+DEBUG - 2026-05-21 05:43:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-05-21 05:43:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-05-21 05:43:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-05-21 05:43:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-05-21 05:44:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-05-21 05:47:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-05-21 05:48:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-05-21 05:48:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-05-21 05:52:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-05-21 05:54:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-05-21 05:55:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-05-21 06:07:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-05-21 06:07:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-05-21 06:36:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-05-21 06:36:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-05-21 06:36:48 --> mysqli_sql_exception: Unknown column 'k.support_ticket' in 'field list' in C:\xampp\htdocs\Billing\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\xampp\htdocs\Billing\system\Database\MySQLi\Connection.php(327): mysqli->query('\n            SE...', 0)
+#1 C:\xampp\htdocs\Billing\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('\n            SE...')
+#2 C:\xampp\htdocs\Billing\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('\n            SE...')
+#3 C:\xampp\htdocs\Billing\app\Controllers\ChurnPrediction.php(85): CodeIgniter\Database\BaseConnection->query('\n            SE...', Array)
+#4 C:\xampp\htdocs\Billing\system\CodeIgniter.php(933): App\Controllers\ChurnPrediction->predictSingle()
+#5 C:\xampp\htdocs\Billing\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ChurnPrediction))
+#6 C:\xampp\htdocs\Billing\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\Billing\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\Billing\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 C:\xampp\htdocs\Billing\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 {main}
+CRITICAL - 2026-05-21 06:36:48 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'k.support_ticket' in 'field list'
+[Method: POST, Route: churn-prediction/predict-single]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 APPPATH\Controllers\ChurnPrediction.php(85): CodeIgniter\Database\BaseConnection->query('
+            SELECT
+                k.id_karyawan,
+                k.nama_perusahaan AS nama_pelanggan,
+                i.harga_per_bulan AS monthly_fee,
+                i.periode_langganan AS tenure_months,
+                k.support_ticket AS support_tickets,
+                k.avg_weekly_usage_hours,
+                k.last_login_days_ago,
+                i.status_invoice,
+                i.tipe_paket
+            FROM karyawan k
+            JOIN invoice i ON i.id_karyawan = k.id_karyawan
+            WHERE k.id_karyawan = ?
+            ORDER BY i.id_invoice DESC
+            LIMIT 1
+        ', [...])
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\ChurnPrediction->predictSingle()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ChurnPrediction))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-05-21 06:36:48 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'k.support_ticket' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('
+            SELECT
+                k.id_karyawan,
+                k.nama_perusahaan AS nama_pelanggan,
+                i.harga_per_bulan AS monthly_fee,
+                i.periode_langganan AS tenure_months,
+                k.support_ticket AS support_tickets,
+                k.avg_weekly_usage_hours,
+                k.last_login_days_ago,
+                i.status_invoice,
+                i.tipe_paket
+            FROM karyawan k
+            JOIN invoice i ON i.id_karyawan = k.id_karyawan
+            WHERE k.id_karyawan = \'1\'
+            ORDER BY i.id_invoice DESC
+            LIMIT 1
+        ')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('
+            SELECT
+                k.id_karyawan,
+                k.nama_perusahaan AS nama_pelanggan,
+                i.harga_per_bulan AS monthly_fee,
+                i.periode_langganan AS tenure_months,
+                k.support_ticket AS support_tickets,
+                k.avg_weekly_usage_hours,
+                k.last_login_days_ago,
+                i.status_invoice,
+                i.tipe_paket
+            FROM karyawan k
+            JOIN invoice i ON i.id_karyawan = k.id_karyawan
+            WHERE k.id_karyawan = \'1\'
+            ORDER BY i.id_invoice DESC
+            LIMIT 1
+        ')
+ 3 APPPATH\Controllers\ChurnPrediction.php(85): CodeIgniter\Database\BaseConnection->query('
+            SELECT
+                k.id_karyawan,
+                k.nama_perusahaan AS nama_pelanggan,
+                i.harga_per_bulan AS monthly_fee,
+                i.periode_langganan AS tenure_months,
+                k.support_ticket AS support_tickets,
+                k.avg_weekly_usage_hours,
+                k.last_login_days_ago,
+                i.status_invoice,
+                i.tipe_paket
+            FROM karyawan k
+            JOIN invoice i ON i.id_karyawan = k.id_karyawan
+            WHERE k.id_karyawan = ?
+            ORDER BY i.id_invoice DESC
+            LIMIT 1
+        ', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\ChurnPrediction->predictSingle()
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ChurnPrediction))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-05-21 06:36:48 --> [Caused by] mysqli_sql_exception: Unknown column 'k.support_ticket' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('
+            SELECT
+                k.id_karyawan,
+                k.nama_perusahaan AS nama_pelanggan,
+                i.harga_per_bulan AS monthly_fee,
+                i.periode_langganan AS tenure_months,
+                k.support_ticket AS support_tickets,
+                k.avg_weekly_usage_hours,
+                k.last_login_days_ago,
+                i.status_invoice,
+                i.tipe_paket
+            FROM karyawan k
+            JOIN invoice i ON i.id_karyawan = k.id_karyawan
+            WHERE k.id_karyawan = \'1\'
+            ORDER BY i.id_invoice DESC
+            LIMIT 1
+        ', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('
+            SELECT
+                k.id_karyawan,
+                k.nama_perusahaan AS nama_pelanggan,
+                i.harga_per_bulan AS monthly_fee,
+                i.periode_langganan AS tenure_months,
+                k.support_ticket AS support_tickets,
+                k.avg_weekly_usage_hours,
+                k.last_login_days_ago,
+                i.status_invoice,
+                i.tipe_paket
+            FROM karyawan k
+            JOIN invoice i ON i.id_karyawan = k.id_karyawan
+            WHERE k.id_karyawan = \'1\'
+            ORDER BY i.id_invoice DESC
+            LIMIT 1
+        ')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('
+            SELECT
+                k.id_karyawan,
+                k.nama_perusahaan AS nama_pelanggan,
+                i.harga_per_bulan AS monthly_fee,
+                i.periode_langganan AS tenure_months,
+                k.support_ticket AS support_tickets,
+                k.avg_weekly_usage_hours,
+                k.last_login_days_ago,
+                i.status_invoice,
+                i.tipe_paket
+            FROM karyawan k
+            JOIN invoice i ON i.id_karyawan = k.id_karyawan
+            WHERE k.id_karyawan = \'1\'
+            ORDER BY i.id_invoice DESC
+            LIMIT 1
+        ')
+ 4 APPPATH\Controllers\ChurnPrediction.php(85): CodeIgniter\Database\BaseConnection->query('
+            SELECT
+                k.id_karyawan,
+                k.nama_perusahaan AS nama_pelanggan,
+                i.harga_per_bulan AS monthly_fee,
+                i.periode_langganan AS tenure_months,
+                k.support_ticket AS support_tickets,
+                k.avg_weekly_usage_hours,
+                k.last_login_days_ago,
+                i.status_invoice,
+                i.tipe_paket
+            FROM karyawan k
+            JOIN invoice i ON i.id_karyawan = k.id_karyawan
+            WHERE k.id_karyawan = ?
+            ORDER BY i.id_invoice DESC
+            LIMIT 1
+        ', [...])
+ 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\ChurnPrediction->predictSingle()
+ 6 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ChurnPrediction))
+ 7 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-05-21 06:58:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-05-21 06:58:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-05-21 06:58:56 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "churn_prediction/result.php"
+[Method: POST, Route: churn-prediction/predict-single]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(214): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('churn_prediction/result.php')
+ 2 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('churn_prediction/result', [], true)
+ 3 APPPATH\Controllers\ChurnPrediction.php(157): view('churn_prediction/result', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\ChurnPrediction->predictSingle()
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ChurnPrediction))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-05-21 07:35:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-05-21 07:35:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-05-21 07:56:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-05-21 07:56:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-05-21 13:23:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-05-21 13:23:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-05-21 13:53:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-05-21 13:53:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-05-21 13:53:31 --> mysqli_sql_exception: Table 'billing.customer_churn' doesn't exist in C:\xampp\htdocs\Billing\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\xampp\htdocs\Billing\system\Database\MySQLi\Connection.php(327): mysqli->query('SELECT * FROM c...', 0)
+#1 C:\xampp\htdocs\Billing\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT * FROM c...')
+#2 C:\xampp\htdocs\Billing\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT * FROM c...')
+#3 C:\xampp\htdocs\Billing\app\Controllers\ChurnPrediction.php(57): CodeIgniter\Database\BaseConnection->query('SELECT * FROM c...', Array)
+#4 C:\xampp\htdocs\Billing\app\Controllers\ChurnPrediction.php(131): App\Controllers\ChurnPrediction->checkExistingPrediction('1')
+#5 C:\xampp\htdocs\Billing\system\CodeIgniter.php(933): App\Controllers\ChurnPrediction->predictSingle()
+#6 C:\xampp\htdocs\Billing\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ChurnPrediction))
+#7 C:\xampp\htdocs\Billing\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 C:\xampp\htdocs\Billing\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#9 C:\xampp\htdocs\Billing\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#10 C:\xampp\htdocs\Billing\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#11 {main}
+DEBUG - 2026-05-21 14:04:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-05-21 14:04:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-05-21 14:04:39 --> mysqli_sql_exception: Unknown column 'created_at' in 'where clause' in C:\xampp\htdocs\Billing\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\xampp\htdocs\Billing\system\Database\MySQLi\Connection.php(327): mysqli->query('SELECT * FROM c...', 0)
+#1 C:\xampp\htdocs\Billing\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT * FROM c...')
+#2 C:\xampp\htdocs\Billing\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT * FROM c...')
+#3 C:\xampp\htdocs\Billing\app\Controllers\ChurnPrediction.php(57): CodeIgniter\Database\BaseConnection->query('SELECT * FROM c...', Array)
+#4 C:\xampp\htdocs\Billing\app\Controllers\ChurnPrediction.php(131): App\Controllers\ChurnPrediction->checkExistingPrediction('1')
+#5 C:\xampp\htdocs\Billing\system\CodeIgniter.php(933): App\Controllers\ChurnPrediction->predictSingle()
+#6 C:\xampp\htdocs\Billing\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ChurnPrediction))
+#7 C:\xampp\htdocs\Billing\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 C:\xampp\htdocs\Billing\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#9 C:\xampp\htdocs\Billing\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#10 C:\xampp\htdocs\Billing\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#11 {main}
+DEBUG - 2026-05-21 14:15:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-05-21 14:15:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-05-21 14:15:31 --> ErrorException: Type of App\Models\CustomerChurnModel::$casts must be array (as in class CodeIgniter\BaseModel)
+[Method: POST, Route: churn-prediction/predict-single]
+in APPPATH\Models\CustomerChurnModel.php on line 7.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+DEBUG - 2026-05-21 15:12:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-05-21 15:12:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-05-21 15:13:04 --> ErrorException: Type of App\Models\CustomerChurnModel::$casts must be array (as in class CodeIgniter\BaseModel)
+[Method: POST, Route: churn-prediction/predict-single]
+in APPPATH\Models\CustomerChurnModel.php on line 7.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+DEBUG - 2026-05-21 15:16:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-05-21 15:16:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-05-21 15:16:32 --> ErrorException: Type of App\Models\CustomerChurnModel::$casts must be array (as in class CodeIgniter\BaseModel)
+[Method: POST, Route: churn-prediction/predict-single]
+in APPPATH\Models\CustomerChurnModel.php on line 7.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+DEBUG - 2026-05-21 15:20:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-05-21 15:20:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-05-21 15:20:34 --> ErrorException: Type of App\Models\CustomerChurnModel::$casts must be array (as in class CodeIgniter\BaseModel)
+[Method: POST, Route: churn-prediction/predict-single]
+in APPPATH\Models\CustomerChurnModel.php on line 7.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+DEBUG - 2026-05-21 15:25:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-05-21 15:25:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-05-21 15:25:19 --> ErrorException: Type of App\Models\CustomerChurnModel::$casts must be array (as in class CodeIgniter\BaseModel)
+[Method: POST, Route: churn-prediction/predict-single]
+in APPPATH\Models\CustomerChurnModel.php on line 7.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+DEBUG - 2026-05-21 15:25:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-05-21 15:25:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-05-21 15:25:54 --> ErrorException: Type of App\Models\CustomerChurnModel::$casts must be array (as in class CodeIgniter\BaseModel)
+[Method: POST, Route: churn-prediction/predict-single]
+in APPPATH\Models\CustomerChurnModel.php on line 7.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+DEBUG - 2026-05-21 15:26:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-05-21 15:26:44 --> ErrorException: Type of App\Models\CustomerChurnModel::$casts must be array (as in class CodeIgniter\BaseModel)
+[Method: POST, Route: churn-prediction/predict-single]
+in APPPATH\Models\CustomerChurnModel.php on line 7.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+DEBUG - 2026-05-21 15:31:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-05-21 15:31:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-05-21 15:35:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.

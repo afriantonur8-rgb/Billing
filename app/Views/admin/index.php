@@ -40,7 +40,7 @@
                                 <i class="fas fa-receipt me-2"></i>invoice
                             </a></li>
                         <li>
-                        <li><a class="dropdown-item" href="<?= base_url('churn') ?>">
+                        <li><a class="dropdown-item" href="<?= base_url('churn-prediction') ?>">
                                 <i class="fa-solid fa-magnifying-glass-dollar"></i>Prediksi Churn
                             </a></li>
                         <li><a class="dropdown-item" href="<?= base_url('customer_list') ?>">

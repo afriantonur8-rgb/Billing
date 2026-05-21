@@ -55,7 +55,7 @@ class ChurnPrediction extends BaseController
         $db = \Config\Database::connect();
         $today = date('Y-m-d');
         return $db->query(
-            "SELECT * FROM customer_churn WHERE id_karyawan = ? AND DATE(created_at) = ? LIMIT 1",
+            "SELECT * FROM churn_customers WHERE id_karyawan = ? AND DATE(created_at) = ? LIMIT 1",
             [$idKaryawan, $today]
         )->getRowArray();
     }
@@ -88,7 +88,7 @@ class ChurnPrediction extends BaseController
                 k.nama_perusahaan AS nama_pelanggan,
                 i.harga_per_bulan AS monthly_fee,
                 i.periode_langganan AS tenure_months,
-                k.support_ticket AS support_tickets,
+                k.support_tickets AS support_tickets,
                 k.avg_weekly_usage_hours,
                 k.last_login_days_ago,
                 i.status_invoice,
@@ -176,7 +176,7 @@ class ChurnPrediction extends BaseController
                 k.nama_perusahaan AS nama_pelanggan,
                 i.harga_per_bulan AS monthly_fee,
                 i.periode_langganan AS tenure_months,
-                k.support_ticket AS support_tickets,
+                k.support_tickets AS support_tickets,
                 k.avg_weekly_usage_hours,
                 k.last_login_days_ago,
                 i.status_invoice,

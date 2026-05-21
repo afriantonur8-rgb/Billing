@@ -21,7 +21,8 @@
                             <div class="alert alert-danger"><?= session()->getFlashdata('error') ?></div>
                         <?php endif; ?>
 
-                        <form action="/churn-prediction/predict-single" method="POST">
+                        <form action="<?= site_url('churn-prediction/predict-single') ?>" method="POST">
+                            <?= csrf_field() ?>
                             <div class="mb-3">
                                 <label for="user_id" class="form-label">ID Pelanggan</label>
                                 <input type="number" class="form-control" id="user_id" name="user_id"
@@ -29,7 +30,7 @@
                                 <div class="form-text">Contoh: 1, 2, 3, ...</div>
                             </div>
                             <button type="submit" class="btn btn-primary">Prediksi Sekarang</button>
-                            <a href="/churn-prediction/predict-all" class="btn btn-warning">Lihat Semua Risiko</a>
+                            <a href="<?= site_url('churn-prediction/predict-all') ?>" class="btn btn-warning">Lihat Semua Risiko</a>
                         </form>
                     </div>
                 </div>
