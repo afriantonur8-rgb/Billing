@@ -17,6 +17,9 @@
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-custom">
         <div class="container-fluid">
+            <a href="<?= site_url('admin/index') ?>" class="btn btn-light btn-sm rounded-pill floating-back-bootstrap">
+                <i class="fas fa-arrow-left me-2"></i>Kembali
+            </a>
             <a class="navbar-brand" href="#">
                 <i class="fas fa-chart-bar me-2"></i>Snoba Analytics
             </a>

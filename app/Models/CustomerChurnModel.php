@@ -6,10 +6,11 @@ use CodeIgniter\Model;
 
 class CustomerChurnModel extends Model
 {
-    protected $table            = 'churn_customers'; // Sesuai nama tabel di database Anda
+    protected $table            = 'churn_customers';
     protected $primaryKey       = 'id';
     protected $useAutoIncrement = true;
-    
+    protected $returnType       = 'array';
+
     protected $allowedFields    = [
         'id_karyawan',
         'nama_pelanggan',
@@ -24,33 +25,34 @@ class CustomerChurnModel extends Model
         'prediction_probability'
     ];
 
-    
-    protected $useTimestamps    = true; 
+    protected $useTimestamps    = true;
     protected $dateFormat       = 'datetime';
     protected $createdField     = 'created_at';
-    protected $updatedField     = ''; // Kosongkan karena ini tabel riwayat
-
-    // Pastikan $casts ditulis dengan format array [key => value] yang benar
-    // protected $casts = [
-    //     'monthly_fee'            => 'float',
-    //     'avg_weekly_usage_hours' => 'float',
-    //     'prediction_probability' => 'float',
-    //     'tenure_months'          => 'integer',
-    //     'support_tickets'        => 'integer',
-    //     'payment_failures'       => 'integer',
-    //     'last_login_days_ago'    => 'integer',
-    // ];
+    protected $updatedField     = 'updated_at';
 
     protected $validationRules = [
         'id_karyawan'       => 'required|integer',
         'nama_pelanggan'    => 'required|string|max_length[255]',
-        'paket_layanan'     => 'required|in_list[pro,elite]',
-        'prediction_result' => 'required',
+        'paket_layanan'     => 'required|string|max_length[100]',
+        'prediction_result' => 'required|in_list[0,1]'
     ];
 
     protected $validationMessages = [
-        'paket_layanan' => [
-            'in_list' => 'Paket layanan harus berisi pro, elite.'
+        'prediction_result' => [
+            'in_list' => 'Hasil prediksi harus berupa klasifikasi biner (0 untuk Loyal, 1 untuk Churn).'
         ]
     ];
+
+    public function getDistribution()
+    {
+        $churn = $this->where('prediction_result', 1)->countAllResults();
+
+        $loyal = $this->where('prediction_result', 0)->countAllResults();
+
+        return [
+            'churn' => $churn,
+            'loyal' => $loyal,
+            'total' => $churn + $loyal
+        ];
+    }
 }

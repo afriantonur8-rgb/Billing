@@ -38,6 +38,7 @@ use CodeIgniter\Router\RouteCollection;
  $routes->post('store', 'InvoiceController::store');
  $routes->get('create', 'Home::create');
  $routes->get('customer_list', 'Home::index');
+ $routes->post('home/tambah_customer', 'Home::tambah_customer');
  $routes->post('home/update_features', 'Home::update_features');
 
 // Route untuk autentikasi

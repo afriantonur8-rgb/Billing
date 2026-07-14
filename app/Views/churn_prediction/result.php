@@ -29,7 +29,23 @@
                             <?php
                             // FIX #1: Gunakan key 'prediction' sesuai output Flask API
                             // Asumsi Flask mengembalikan angka 1 (Churn) atau 0 (Loyal)
-                            $isChurn = (isset($result['prediction']) && $result['prediction'] == 1);
+                            $predictionVal = null;
+                            if (isset($result['prediction'])) {
+                                $predictionVal = $result['prediction'];
+                            } elseif (isset($customer['prediction_result'])) {
+                                $predictionVal = $customer['prediction_result'];
+                            }
+
+                            $isChurn = ($predictionVal == 1);
+
+                            $probabilityPercent = 0.0;
+                            if (isset($result['probability_percent'])) {
+                                $probabilityPercent = (float)$result['probability_percent'];
+                            } elseif (isset($customer['prediction_probability'])) {
+                                $rawProb = (float)$customer['prediction_probability'];
+                                // Jika disimpan dalam desimal (misal 0.85), konversi ke persen (85%)
+                                $probabilityPercent = ($rawProb <= 1.0) ? ($rawProb * 100) : $rawProb;
+                            }
                             ?>
 
                             <div class="alert <?= $isChurn ? 'alert-danger' : 'alert-success' ?>">
@@ -87,7 +103,7 @@
                                         </tr>
                                         <tr>
                                             <th>Tipe Paket</th>
-                                            <td><?= esc($customer['plan_type'] ?? '-') ?></td>
+                                            <td><?= esc($customer['paket_layanan'] ?? '-') ?></td>
                                         </tr>
                                         <tr>
                                             <th>Monthly Fee</th>

@@ -308,7 +308,11 @@
                                     </div>
                                 </div>
 
-                                <div class="d-flex justify-content-end mt-4">
+                                <div class="d-flex justify-content-between align-items-center mt-4">
+                                    <a href="<?= site_url('admin/index') ?>" class="btn btn-primary">
+                                        <i class="fas fa-arrow-left me-2"></i>Kembali ke dashboard
+                                    </a>
+
                                     <button type="button" class="btn btn-primary" onclick="nextStep(2)">Lanjutkan</button>
                                 </div>
                             </div>
@@ -462,7 +466,7 @@
         </div>
     </div>
 
-    <script src="<?= base_url('public/js/create.js') ?>"></script>                                              
+    <script src="<?= base_url('public/js/create.js') ?>"></script>
 
 </body>
 

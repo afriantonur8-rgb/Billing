@@ -13,7 +13,10 @@ class KaryawanModel extends Model
     protected $allowedFields = [
         'nama_perusahaan',
         'nama_pic',
+        'jabatan_pic',
         'email_perusahaan', 
+        'telepon_perusahaan',
+        'alamat_perusahaan',
         'support_ticket',   
         'avg_weekly_usage_hours', 
         'last_login_days_ago'     

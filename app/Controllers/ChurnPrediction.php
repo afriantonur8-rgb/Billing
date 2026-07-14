@@ -17,7 +17,43 @@ class ChurnPrediction extends BaseController
 
     public function index()
     {
-        $data['title'] = 'Prediksi Churn Pelanggan';
+        $client = new \GuzzleHttp\Client();
+
+        $model = new \App\Models\CustomerChurnModel();
+
+        $distribution = $model->getDistribution();
+
+        try {
+
+            $response = $client->get('http://127.0.0.1:5000/feature-importance');
+
+            $importance = json_decode($response->getBody(), true);
+        } catch (\Exception $e) {
+
+            $importance = [];
+        }
+
+        return view('churn', [
+            'title' => 'Prediksi Churn',
+            'importance' => $importance,
+            'distribution' => $distribution
+        ]);
+    }
+
+    public function visualization()
+    {
+        $client = new \GuzzleHttp\Client();
+
+        $importanceResponse = $client->get('http://127.0.0.1:5000/feature-importance');
+
+        $importance = json_decode($importanceResponse->getBody(), true);
+
+        $data = [
+            'title'      => 'Prediksi Churn',
+            'importance' => $importance
+        ];
+
+
         return view('churn', $data);
     }
 
@@ -25,10 +61,11 @@ class ChurnPrediction extends BaseController
     {
         $paket = strtolower($customer['tipe_paket'] ?? '');
 
-        // SIMPAN NAMA PAKET ASLI UNTUK DATABASE
-        $customer['raw_paket'] = $customer['tipe_paket'];
+        // PERBAIKAN: Simpan nama paket asli langsung ke key 'paket_layanan' 
+        // agar selaras dengan skema database dan deteksi di View hasil_prediksi.php
+        $customer['paket_layanan'] = $customer['tipe_paket'];
 
-        // MAPPING UNTUK FLASK API
+        // MAPPING UNTUK FLASK API (Model Machine Learning)
         if (strpos($paket, 'pro') !== false) {
             $customer['plan_type'] = 'Standard';
         } elseif (strpos($paket, 'elite') !== false) {
@@ -40,6 +77,7 @@ class ChurnPrediction extends BaseController
         $statusInvoice = strtolower($customer['status_invoice'] ?? '');
         $customer['payment_failures'] = ($statusInvoice === 'unpaid') ? 1 : 0;
 
+        // Bersihkan data yang sudah tidak digunakan di Flask API
         unset($customer['tipe_paket']);
         unset($customer['status_invoice']);
 
@@ -47,8 +85,7 @@ class ChurnPrediction extends BaseController
     }
 
     /**
-     * FIX #1 & #3: Cek prediksi existing menggunakan raw SQL
-     * Menghindari masalah escape DATE() dan akumulasi WHERE di loop
+     * Cek prediksi existing menggunakan raw SQL
      */
     private function checkExistingPrediction($idKaryawan)
     {
@@ -61,8 +98,7 @@ class ChurnPrediction extends BaseController
     }
 
     /**
-     * FIX #2: Gunakan insert() dengan instance model baru setiap kali
-     * Menghindari retain state pada save() di dalam loop
+     * Simpan hasil prediksi ke Database
      */
     private function savePrediction($data)
     {
@@ -110,13 +146,13 @@ class ChurnPrediction extends BaseController
 
         try {
             $payload = [
-                'monthly_fee'            => (float)$customerProcessed['monthly_fee'],
-                'avg_weekly_usage_hours' => (float)$customerProcessed['avg_weekly_usage_hours'],
-                'support_tickets'        => (int)$customerProcessed['support_tickets'],
-                'payment_failures'       => (int)$customerProcessed['payment_failures'],
-                'tenure_months'          => (int)$customerProcessed['tenure_months'],
-                'last_login_days_ago'    => (int)$customerProcessed['last_login_days_ago'],
-                'plan_type'              => $customerProcessed['plan_type']
+                'monthly_fee'             => (float)$customerProcessed['monthly_fee'],
+                'avg_weekly_usage_hours'  => (float)$customerProcessed['avg_weekly_usage_hours'],
+                'support_tickets'         => (int)$customerProcessed['support_tickets'],
+                'payment_failures'        => (int)$customerProcessed['payment_failures'],
+                'tenure_months'           => (int)$customerProcessed['tenure_months'],
+                'last_login_days_ago'     => (int)$customerProcessed['last_login_days_ago'],
+                'plan_type'               => $customerProcessed['plan_type']
             ];
 
             $client = new Client();
@@ -127,15 +163,13 @@ class ChurnPrediction extends BaseController
 
             $result = json_decode($response->getBody(), true);
 
-            // FIX #1: Gunakan helper method, bukan Model where() langsung
             $existing = $this->checkExistingPrediction($customer['id_karyawan']);
 
             if (!$existing) {
-                // FIX #2: Gunakan helper method, bukan save() langsung
                 $this->savePrediction([
                     'id_karyawan'            => $customer['id_karyawan'],
                     'nama_pelanggan'         => $customerProcessed['nama_pelanggan'],
-                    'paket_layanan'          => $customerProcessed['raw_paket'], // Simpan paket asli untuk referensi
+                    'paket_layanan'          => $customerProcessed['paket_layanan'], // Menyimpan nilai asli 'pro' / 'elite'
                     'monthly_fee'            => $customerProcessed['monthly_fee'],
                     'tenure_months'          => $customerProcessed['tenure_months'],
                     'support_tickets'        => $customerProcessed['support_tickets'],
@@ -149,9 +183,10 @@ class ChurnPrediction extends BaseController
 
             return view('churn_prediction/result', [
                 'title'       => 'Hasil Prediksi',
-                'customer'    => $customerProcessed,
+                'customer'    => $customerProcessed, // Sekarang memiliki key 'paket_layanan' berisi nilai asli
                 'customer_id' => $id,
-                'result'      => $result
+                'result'      => $result,
+            
             ]);
         } catch (\Exception $e) {
             return view('churn_prediction/result', [
@@ -165,7 +200,6 @@ class ChurnPrediction extends BaseController
 
     public function predictAll()
     {
-        // FIX #6: Tambah waktu eksekusi untuk batch processing
         set_time_limit(300);
 
         $db = \Config\Database::connect();
@@ -199,21 +233,18 @@ class ChurnPrediction extends BaseController
         $client = new Client();
 
         foreach ($customers as $customer) {
-
-            // FIX #4: Jangan timpa variabel $customer, gunakan variabel terpisah
             $customerProcessed = $this->preprocessCustomerData($customer);
 
             $payload = [
-                'monthly_fee'            => (float)$customerProcessed['monthly_fee'],
-                'avg_weekly_usage_hours' => (float)$customerProcessed['avg_weekly_usage_hours'],
-                'support_tickets'        => (int)$customerProcessed['support_tickets'],
-                'payment_failures'       => (int)$customerProcessed['payment_failures'],
-                'tenure_months'          => (int)$customerProcessed['tenure_months'],
-                'last_login_days_ago'    => (int)$customerProcessed['last_login_days_ago'],
-                'plan_type'              => $customerProcessed['plan_type']
+                'monthly_fee'             => (float)$customerProcessed['monthly_fee'],
+                'avg_weekly_usage_hours'  => (float)$customerProcessed['avg_weekly_usage_hours'],
+                'support_tickets'         => (int)$customerProcessed['support_tickets'],
+                'payment_failures'        => (int)$customerProcessed['payment_failures'],
+                'tenure_months'           => (int)$customerProcessed['tenure_months'],
+                'last_login_days_ago'     => (int)$customerProcessed['last_login_days_ago'],
+                'plan_type'               => $customerProcessed['plan_type']
             ];
 
-            // FIX #5: Try-catch PER ITERASI, bukan keseluruhan loop
             try {
                 $response = $client->post($this->flaskApiUrl . '/predict', [
                     'json'    => $payload,
@@ -222,16 +253,13 @@ class ChurnPrediction extends BaseController
 
                 $result = json_decode($response->getBody(), true);
 
-                // FIX #1 & #3: Gunakan helper method
                 $existing = $this->checkExistingPrediction($customerProcessed['id_karyawan']);
 
                 if (!$existing) {
-                    // FIX #2: Gunakan helper method
                     $this->savePrediction([
-
                         'id_karyawan'            => $customerProcessed['id_karyawan'],
                         'nama_pelanggan'         => $customerProcessed['nama_pelanggan'],
-                        'paket_layanan'          => $customerProcessed['raw_paket'],
+                        'paket_layanan'          => $customerProcessed['paket_layanan'], // Menyimpan nilai asli 'pro' / 'elite'
                         'monthly_fee'            => $customerProcessed['monthly_fee'],
                         'tenure_months'          => $customerProcessed['tenure_months'],
                         'support_tickets'        => $customerProcessed['support_tickets'],
@@ -250,7 +278,6 @@ class ChurnPrediction extends BaseController
                     'probability' => $result['probability_percent']
                 ];
             } catch (\Exception $e) {
-                // Satu gagal, lanjut ke pelanggan berikutnya
                 $errors[] = [
                     'id_karyawan' => $customerProcessed['id_karyawan'],
                     'name'        => $customerProcessed['nama_pelanggan'],
@@ -261,7 +288,6 @@ class ChurnPrediction extends BaseController
             usleep(100000);
         }
 
-        // Sorting berdasarkan probability tertinggi
         usort($results, function ($a, $b) {
             return $b['probability'] <=> $a['probability'];
         });
