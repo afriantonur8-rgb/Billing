@@ -374,8 +374,8 @@
                                     (Halaman <strong><?= $currentPage ?? 1 ?></strong> dari <strong><?= $pager->getPageCount() ?></strong>)
                                 </div>
 
-                                <div class="d-flex justify-content-center">
-                                    <?= $pager->links('default', 'default_full') ?>
+                                <div class="d-flex justify-content-end my-3">
+                                    <?= $pager->setPath('admin/index')->links('default', 'default_full') ?>
                                 </div>
                             </div>
                         <?php endif; ?>

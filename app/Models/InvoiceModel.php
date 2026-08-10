@@ -45,18 +45,17 @@ class InvoiceModel extends Model
         $this->builder()->resetQuery();
 
         $this->select('invoice.*, karyawan.nama_perusahaan, pembayaran.status_pembayaran, pembayaran.id_pembayaran')
-            ->join('karyawan', 'karyawan.id_karyawan = invoice.id_karyawan', 'left')
-            ->join('pembayaran', 'pembayaran.id_invoice = invoice.id_invoice', 'left');
+             ->join('karyawan', 'karyawan.id_karyawan = invoice.id_karyawan', 'left')
+             ->join('pembayaran', 'pembayaran.id_invoice = invoice.id_invoice', 'left');
 
         if ($status && $status !== 'all') {
             if ($status === 'pending') {
-                // Pending diambil jika status_invoice di tabel invoice = unpaid
                 $this->where('invoice.status_invoice', 'unpaid');
             } elseif (in_array($status, ['confirmed', 'paid'])) {
                 $this->groupStart()
-                    ->where('pembayaran.status_pembayaran', 'confirmed')
-                    ->orWhere('pembayaran.status_pembayaran', 'paid')
-                    ->groupEnd();
+                     ->where('pembayaran.status_pembayaran', 'confirmed')
+                     ->orWhere('pembayaran.status_pembayaran', 'paid')
+                     ->groupEnd();
             } elseif ($status === 'rejected') {
                 $this->where('pembayaran.status_pembayaran', 'rejected');
             }
@@ -68,13 +67,13 @@ class InvoiceModel extends Model
 
         $this->orderBy('invoice.created_at', 'DESC');
 
-        $db = \Config\Database::connect();
-        $totalData = $db->table('invoice')->countAllResults();
+        // Hitung total data sesuai filter yang aktif
+        $totalData = $this->countAllResults(false);
 
         $offset = ($page - 1) * $perPage;
         $this->limit($perPage, $offset);
-        $result = $this->get()->getResultArray();
 
+        // Disini dipanggil HANYA 1 kali saja
         $result = $this->get()->getResultArray();
 
         $this->pager = \Config\Services::pager();
@@ -99,51 +98,46 @@ class InvoiceModel extends Model
     }
 
     /**
-     * Get invoice statistics - FIXED
+     * Get invoice statistics
      */
     public function getInvoiceStats()
     {
         $db = \Config\Database::connect();
 
-        // 1. HITUNG PENDING (status_invoice = 'unpaid' di tabel invoice)
         $pendingCount = $db->table('invoice')
             ->where('status_invoice', 'unpaid')
             ->countAllResults();
 
-        // 2. HITUNG PAID (status_pembayaran = 'paid' di tabel pembayaran)
         $paidCount = $db->table('pembayaran')
             ->where('status_pembayaran', 'paid')
             ->countAllResults();
 
-        // 3. HITUNG CONFIRMED / LUNAS (status_pembayaran = 'confirmed' di tabel pembayaran)
         $confirmedCount = $db->table('pembayaran')
             ->where('status_pembayaran', 'confirmed')
             ->countAllResults();
 
-        // 4. HITUNG REJECTED / GAGAL (status_pembayaran = 'rejected' di tabel pembayaran)
         $rejectedCount = $db->table('pembayaran')
             ->where('status_pembayaran', 'rejected')
             ->countAllResults();
 
-        // 5. HITUNG TOTAL SEMUA INVOICE (Murni jumlah baris fisik di tabel invoice)
         $totalInvoices = $db->table('invoice')
             ->countAllResults();
 
-        // 6. HITUNG TOTAL REVENUE
-        $totalRevenue = $db->table('invoice')
+        $revenueRow = $db->table('invoice')
             ->selectSum('total_harga')
             ->join('pembayaran', 'pembayaran.id_invoice = invoice.id_invoice')
             ->where('pembayaran.status_pembayaran', 'paid')
             ->get()
-            ->getRow()
-            ->total_harga ?? 0;
+            ->getRow();
+
+        $totalRevenue = $revenueRow ? ($revenueRow->total_harga ?? 0) : 0;
 
         return [
             'pending'       => (int) $pendingCount,
             'paid'          => (int) $paidCount,
             'confirmed'     => (int) $confirmedCount,
             'rejected'      => (int) $rejectedCount,
-            'total'         => (int) $totalInvoices, // Murni jumlah total fisik invoice
+            'total'         => (int) $totalInvoices,
             'total_revenue' => (float) $totalRevenue
         ];
     }
@@ -205,7 +199,7 @@ class InvoiceModel extends Model
         $result = $this->get()->getResultArray();
 
         $this->pager = \Config\Services::pager();
-        $this->pager->setPath('admin/invoice');
+        $this->pager->setPath('admin/index');
         $this->pager->makeLinks($page, $perPage, $totalData, 'default_full');
 
         return $result;
