@@ -8,42 +8,58 @@ use CodeIgniter\Controller;
 
 class InvoiceController extends BaseController
 {
-     public function index()
+    public function index()
     {
         $invoiceModel = new InvoiceModel();
-        $filterStatus = $this->request->getGet('status');
-        $filterPaket = $this->request->getGet('paket');
+
+        // 1. Ambil parameter dari Query String (URL)
+        $status = $this->request->getGet('status');
+        $paket  = $this->request->getGet('paket');
+        $search = $this->request->getGet('search');
+        $page   = $this->request->getGet('page') ?? 1;
+
+        // 2. Ambil statistik menggunakan method dari Model (yang sudah disesuaikan)
         $stats = $invoiceModel->getInvoiceStats();
-        $invoices = $invoiceModel->getInvoicesWithKaryawan($filterStatus, $filterPaket);
-        
-        $data=[
-            'invoices' => $invoices,
-            'title' => 'Invoice Management',
-            'stats'    => $stats,
-            'currentPaketFilter' => $filterPaket,
-        
+
+        // 3. Jika ada parameter pencarian
+        if (!empty($search)) {
+            $invoices = $invoiceModel->searchInvoices($search, 10, $page);
+        } else {
+            // Ambil data invoice ter-JOIN dengan Karyawan & Pembayaran
+            $invoices = $invoiceModel->getInvoicesWithKaryawan($status, $paket, 10, $page);
+        }
+
+        // 4. Kirim data ke View
+        $data = [
+            'invoices'           => $invoices,
+            'pager'              => $invoiceModel->pager,
+            'currentPage'        => $page,
+            'stats'              => $stats,
+            'searchTerm'         => $search,
+            'currentPaketFilter' => $paket,
+            'currentStatus'      => $status,
         ];
-        
-        return view('admin/index', $data); 
+
+        return view('admin/index', $data);
     }
-    
+
     public function review($id_invoice = null)
     {
         $invoiceModel = new InvoiceModel();
         $karyawanModel = new KaryawanModel();
 
         $invoice = $invoiceModel->find($id_invoice);
-        $karyawan = $karyawanModel->find($invoice['id_karyawan']); 
+        $karyawan = $karyawanModel->find($invoice['id_karyawan']);
         $detail = $invoiceModel->getFullDetails($id_invoice);
 
-       $data = [
-        'detail' => $detail,
-        'title' => 'Detail Pelanggan'
-       ];
-
+        $data = [
+            'detail' => $detail,
+            'title' => 'Detail Pelanggan'
+        ];
 
         return view('review', $data);
     }
+
     public function store()
     {
         helper(['form', 'text']);
@@ -132,7 +148,6 @@ class InvoiceController extends BaseController
         if (strpos($namaPaketDiDB, $paketSlug) === false) {
             return redirect()->to(base_url('invoice/' . (strpos($namaPaketDiDB, 'pro') ? 'pro' : 'elite') . '/' . $id));
         }
-
 
         $data = [
             'title'   => 'Detail Invoice ' . $invoice['nomor_invoice'],

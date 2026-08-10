@@ -145,22 +145,6 @@
 
                             </li>
 
-                            <li class="nav-item" role="presentation">
-
-                                <button
-                                    class="nav-link"
-                                    id="lightgbm-tab"
-                                    data-bs-toggle="tab"
-                                    data-bs-target="#lightgbm"
-                                    type="button"
-                                    role="tab">
-
-                                    LightGBM
-
-                                </button>
-
-                            </li>
-
                         </ul>
 
                         <!-- Tab Content -->

@@ -35,6 +35,7 @@ use CodeIgniter\Router\RouteCollection;
  $routes->get('churn-prediction/predict-all', 'ChurnPrediction::predictAll');
 
  $routes->get('invoice/(:segment)/(:num)', 'InvoiceController::show/$1/$2');
+ $routes->get('invoice/pdf/(:segment)/(:num)', 'InvoiceController::downloadPdf/$1/$2');
  $routes->post('store', 'InvoiceController::store');
  $routes->get('create', 'Home::create');
  $routes->get('customer_list', 'Home::index');

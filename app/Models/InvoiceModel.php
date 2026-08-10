@@ -37,61 +37,177 @@ class InvoiceModel extends Model
     protected $createdField  = 'created_at';
     protected $updatedField  = '';
 
-    public function getInvoicesWithKaryawan($status = null, $paket = null)
+    /**
+     * Get invoices with karyawan data with pagination support
+     */
+    public function getInvoicesWithKaryawan($status = null, $paket = null, $perPage = 10, $page = 1)
     {
-        $builder = $this->select('invoice.*, karyawan.nama_perusahaan, pembayaran.status_pembayaran')
+        $this->builder()->resetQuery();
+
+        $this->select('invoice.*, karyawan.nama_perusahaan, pembayaran.status_pembayaran, pembayaran.id_pembayaran')
             ->join('karyawan', 'karyawan.id_karyawan = invoice.id_karyawan', 'left')
             ->join('pembayaran', 'pembayaran.id_invoice = invoice.id_invoice', 'left');
 
-        if ($status) {
+        if ($status && $status !== 'all') {
             if ($status === 'pending') {
-                $builder->where('pembayaran.id_pembayaran IS NULL');
-            } elseif (in_array($status, ['confirmed', 'paid', 'rejected'])) {
-                $builder->groupStart()
+                // Pending diambil jika status_invoice di tabel invoice = unpaid
+                $this->where('invoice.status_invoice', 'unpaid');
+            } elseif (in_array($status, ['confirmed', 'paid'])) {
+                $this->groupStart()
                     ->where('pembayaran.status_pembayaran', 'confirmed')
                     ->orWhere('pembayaran.status_pembayaran', 'paid')
                     ->groupEnd();
             } elseif ($status === 'rejected') {
-                $builder->where('pembayaran.status_pembayaran', 'rejected');
+                $this->where('pembayaran.status_pembayaran', 'rejected');
             }
         }
 
         if ($paket && $paket !== 'all') {
-            $builder->where('invoice.tipe_paket', $paket);
+            $this->where('invoice.tipe_paket', $paket);
         }
-        
-        return $builder->orderBy('invoice.created_at', 'DESC')->findAll();
+
+        $this->orderBy('invoice.created_at', 'DESC');
+
+        $db = \Config\Database::connect();
+        $totalData = $db->table('invoice')->countAllResults();
+
+        $offset = ($page - 1) * $perPage;
+        $this->limit($perPage, $offset);
+        $result = $this->get()->getResultArray();
+
+        $result = $this->get()->getResultArray();
+
+        $this->pager = \Config\Services::pager();
+        $this->pager->setPath('admin/invoice');
+        $this->pager->makeLinks($page, $perPage, $totalData, 'default_full');
+
+        return $result;
     }
+
+    /**
+     * Get full details of an invoice
+     */
     public function getFullDetails($id_invoice)
     {
-        return $this->select('invoice.*, karyawan.*, pembayaran.*, pembayaran.id_pembayaran as pid_pembayaran') // Ambil semua kolom, alias id_pembayaran
+        $this->builder()->resetQuery();
+
+        return $this->select('invoice.*, karyawan.*, pembayaran.*, pembayaran.id_pembayaran as pid_pembayaran')
             ->join('karyawan', 'karyawan.id_karyawan = invoice.id_karyawan', 'left')
             ->join('pembayaran', 'pembayaran.id_invoice = invoice.id_invoice', 'left')
             ->where('invoice.id_invoice', $id_invoice)
             ->first();
     }
 
+    /**
+     * Get invoice statistics - FIXED
+     */
     public function getInvoiceStats()
     {
-        $paidCount = $this->join('pembayaran', 'pembayaran.id_invoice = invoice.id_invoice')
-            ->where('pembayaran.status_pembayaran', 'paid')->countAllResults();
+        $db = \Config\Database::connect();
 
-        $confirmedCount = $this->join('pembayaran', 'pembayaran.id_invoice = invoice.id_invoice')
-            ->where('pembayaran.status_pembayaran', 'confirmed')->countAllResults();
+        // 1. HITUNG PENDING (status_invoice = 'unpaid' di tabel invoice)
+        $pendingCount = $db->table('invoice')
+            ->where('status_invoice', 'unpaid')
+            ->countAllResults();
 
-        $rejectedCount = $this->join('pembayaran', 'pembayaran.id_invoice = invoice.id_invoice')
-            ->where('pembayaran.status_pembayaran', 'rejected')->countAllResults();
+        // 2. HITUNG PAID (status_pembayaran = 'paid' di tabel pembayaran)
+        $paidCount = $db->table('pembayaran')
+            ->where('status_pembayaran', 'paid')
+            ->countAllResults();
 
-        $totalInvoices = $this->countAllResults();
+        // 3. HITUNG CONFIRMED / LUNAS (status_pembayaran = 'confirmed' di tabel pembayaran)
+        $confirmedCount = $db->table('pembayaran')
+            ->where('status_pembayaran', 'confirmed')
+            ->countAllResults();
 
-        $pendingCount = $totalInvoices - ($paidCount + $confirmedCount + $rejectedCount);
+        // 4. HITUNG REJECTED / GAGAL (status_pembayaran = 'rejected' di tabel pembayaran)
+        $rejectedCount = $db->table('pembayaran')
+            ->where('status_pembayaran', 'rejected')
+            ->countAllResults();
 
-        $stats = [
-            'pending'   => $pendingCount,
-            'confirmed' => $paidCount + $confirmedCount,
-            'rejected'  => $rejectedCount,
+        // 5. HITUNG TOTAL SEMUA INVOICE (Murni jumlah baris fisik di tabel invoice)
+        $totalInvoices = $db->table('invoice')
+            ->countAllResults();
+
+        // 6. HITUNG TOTAL REVENUE
+        $totalRevenue = $db->table('invoice')
+            ->selectSum('total_harga')
+            ->join('pembayaran', 'pembayaran.id_invoice = invoice.id_invoice')
+            ->where('pembayaran.status_pembayaran', 'paid')
+            ->get()
+            ->getRow()
+            ->total_harga ?? 0;
+
+        return [
+            'pending'       => (int) $pendingCount,
+            'paid'          => (int) $paidCount,
+            'confirmed'     => (int) $confirmedCount,
+            'rejected'      => (int) $rejectedCount,
+            'total'         => (int) $totalInvoices, // Murni jumlah total fisik invoice
+            'total_revenue' => (float) $totalRevenue
         ];
+    }
 
-        return $stats;
+    /**
+     * Get invoices by status with pagination
+     */
+    public function getInvoicesByStatus($status, $perPage = 10, $page = 1)
+    {
+        $this->builder()->resetQuery();
+
+        $this->select('invoice.*, karyawan.nama_perusahaan, pembayaran.status_pembayaran')
+            ->join('karyawan', 'karyawan.id_karyawan = invoice.id_karyawan', 'left')
+            ->join('pembayaran', 'pembayaran.id_invoice = invoice.id_invoice', 'left');
+
+        if ($status === 'pending') {
+            $this->where('invoice.status_invoice', 'unpaid');
+        } else {
+            $this->where('pembayaran.status_pembayaran', $status);
+        }
+
+        $this->orderBy('invoice.created_at', 'DESC');
+
+        $totalData = $this->countAllResults(false);
+        $offset = ($page - 1) * $perPage;
+        $this->limit($perPage, $offset);
+
+        $result = $this->get()->getResultArray();
+
+        $this->pager = \Config\Services::pager();
+        $this->pager->setPath('admin/invoice');
+        $this->pager->makeLinks($page, $perPage, $totalData, 'default_full');
+
+        return $result;
+    }
+
+    /**
+     * Search invoices with pagination
+     */
+    public function searchInvoices($keyword, $perPage = 10, $page = 1)
+    {
+        $this->builder()->resetQuery();
+
+        $this->select('invoice.*, karyawan.nama_perusahaan, pembayaran.status_pembayaran')
+            ->join('karyawan', 'karyawan.id_karyawan = invoice.id_karyawan', 'left')
+            ->join('pembayaran', 'pembayaran.id_invoice = invoice.id_invoice', 'left')
+            ->groupStart()
+            ->like('invoice.nomor_invoice', $keyword)
+            ->orLike('invoice.tipe_paket', $keyword)
+            ->orLike('karyawan.nama_perusahaan', $keyword)
+            ->groupEnd();
+
+        $this->orderBy('invoice.created_at', 'DESC');
+
+        $totalData = $this->countAllResults(false);
+        $offset = ($page - 1) * $perPage;
+        $this->limit($perPage, $offset);
+
+        $result = $this->get()->getResultArray();
+
+        $this->pager = \Config\Services::pager();
+        $this->pager->setPath('admin/invoice');
+        $this->pager->makeLinks($page, $perPage, $totalData, 'default_full');
+
+        return $result;
     }
 }

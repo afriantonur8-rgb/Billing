@@ -17,7 +17,7 @@ class KaryawanModel extends Model
         'email_perusahaan', 
         'telepon_perusahaan',
         'alamat_perusahaan',
-        'support_ticket',   
+        'support_tickets',   
         'avg_weekly_usage_hours', 
         'last_login_days_ago'     
     ];

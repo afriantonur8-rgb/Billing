@@ -426,9 +426,9 @@
 
                                                             <input type="number"
                                                                 min="0"
-                                                                name="support_ticket"
+                                                                name="support_tickets"
                                                                 class="form-control"
-                                                                value="<?= $row['support_ticket'] ?? 0 ?>"
+                                                                value="<?= $row['support_tickets'] ?? 0 ?>"
                                                                 required>
 
                                                             <small class="text-muted">
